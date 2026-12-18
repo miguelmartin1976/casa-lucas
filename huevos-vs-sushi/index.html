@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huevos VS Sushi · Casa Lucas</title>
+<style>
+  @font-face{font-family:'Luckiest Guy';font-style:normal;font-weight:400;font-display:swap;src:url('https://cdn.jsdelivr.net/npm/@fontsource/luckiest-guy/files/luckiest-guy-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'Fredoka';font-style:normal;font-weight:600;font-display:swap;src:url('https://cdn.jsdelivr.net/npm/@fontsource/fredoka/files/fredoka-latin-600-normal.woff2') format('woff2')}
+  :root{
+    --egg:#ff4d4d; --egg-d:#c42f2f; --sushi:#4aa559; --sushi-d:#2f7a3c; --metal:#9aa3b0;
+    --star:#ffd23e; --panel:#fffdf6; --ink:#1c1420; --muted:#6a5f78;
+    --display:'Luckiest Guy','Arial Black',system-ui,sans-serif; --round:'Fredoka',system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#fff;
+    background:radial-gradient(900px 500px at 50% -40px,#4a2f8f 0%,transparent 60%),radial-gradient(600px 400px at 10% 100%,#2a6ad6 0%,transparent 55%),linear-gradient(180deg,#2b1c5c 0%,#1a1440 55%,#120e2e 100%);
+    background-attachment:fixed;padding-bottom:104px}
+  .stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
+  .wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:16px}
+  header{text-align:center;padding:8px 0 4px}
+  .eyebrow{font-family:var(--round);letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--star);font-weight:600}
+  .banner{width:100%;max-width:580px;margin:4px auto 0;display:block}
+  .titlelock{margin:2px 0 0;line-height:.92}
+  .titlelock .t{font-family:var(--display);font-size:clamp(38px,12vw,74px);display:inline-block;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink),0 7px 10px rgba(0,0,0,.4)}
+  .titlelock .egg{color:var(--egg)}.titlelock .sushi{color:var(--sushi)}
+  .titlelock .vs{font-family:var(--display);font-size:clamp(20px,6vw,34px);background:var(--star);color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:0 10px;margin:0 8px;display:inline-block;transform:rotate(-4deg);box-shadow:0 4px 0 var(--ink);vertical-align:middle}
+  .house{font-family:var(--round);font-size:14px;color:#dcd2f0;margin-top:8px}
+  .panel{background:var(--panel);color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:16px 18px;margin:16px 0;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+  .panel.alert{background:#fff2d6}
+  .panel .ph{font-family:var(--display);font-size:20px;line-height:1.1;margin:0 0 8px;color:var(--sushi-d)}
+  .panel.alert .ph{color:var(--egg-d)}
+  .panel p{margin:8px 0}.panel b{color:var(--sushi-d)}.panel.alert b{color:var(--egg-d)}
+  .crown{font-family:var(--display);color:var(--egg-d);font-size:17px;margin-top:10px}
+  .field{margin:14px 0}
+  label{display:block;font-family:var(--round);font-weight:600;font-size:14px;margin-bottom:6px;color:#fff}
+  .panel label{color:var(--ink)}
+  input[type=text],textarea{width:100%;padding:12px;border:3px solid var(--ink);border-radius:12px;background:#fff;font:inherit;color:var(--ink)}
+  textarea{min-height:60px;resize:vertical}
+  .cat{margin:26px 0 6px}
+  .cat h2{font-family:var(--display);font-size:clamp(20px,5vw,26px);margin:0;color:#fff;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+  .cat h2.sea{color:var(--sushi)}
+  .cat p{font-family:var(--round);margin:2px 0 0;color:#dcd2f0;font-size:13.5px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:620px){.grid{grid-template-columns:1fr}}
+  .card{position:relative;background:var(--panel);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:14px 14px 14px 48px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.3);transition:transform .12s,background .12s}
+  .card:hover{transform:translateY(-2px)}
+  .card .box{position:absolute;left:12px;top:12px;width:26px;height:26px;border:3px solid var(--ink);border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;font-weight:900;transition:all .12s}
+  .card.sel{background:#fff0f0}.card.sel .box{background:var(--egg);border-color:var(--ink)}
+  .card.sea.sel{background:#eefaf0}.card.sea.sel .box{background:var(--sushi);border-color:var(--ink)}
+  .card h3{font-family:var(--round);margin:0 0 4px;font-size:15.5px;font-weight:600}
+  .card .desc{font-size:13px;margin:0 0 7px}
+  .card .ing{font-size:11.5px;color:var(--muted);line-height:1.45}
+  .card .ing b{color:var(--sushi-d);font-weight:600}
+  .card.locked{opacity:.45}
+  .votebar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:linear-gradient(180deg,#3a2770,#241a44);border-top:3px solid var(--ink);padding:10px 14px;box-shadow:0 -6px 16px rgba(0,0,0,.4)}
+  .votebar .inner{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .count{font-family:var(--display);font-size:20px;color:var(--star);-webkit-text-stroke:1px var(--ink)}
+  .count small{font-family:var(--round);color:#cfc5e8;font-weight:600;font-size:12px;-webkit-text-stroke:0}
+  .btn{margin-left:auto;border:3px solid var(--ink);border-radius:14px;background:var(--egg);color:#fff;font-family:var(--display);font-size:17px;padding:10px 22px;cursor:pointer;box-shadow:0 5px 0 var(--egg-d);-webkit-text-stroke:1px var(--ink);transition:transform .1s,box-shadow .1s}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--egg-d)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .msg{font-family:var(--round);font-weight:600;font-size:13.5px;margin-top:8px;min-height:16px}
+  .msg.err{color:#ffd0d0}.msg.ok{color:#c7ffce}
+  #results{margin-top:30px}
+  #results .ph{font-family:var(--display);font-size:clamp(22px,6vw,30px);color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 rgba(0,0,0,.35);text-align:center;margin:0 0 4px}
+  .tally{margin:14px 0}
+  .row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13.5px;color:#fff}
+  .row .nm{flex:0 0 42%;max-width:42%;font-family:var(--round);font-weight:600}
+  .row .bar{flex:1;height:18px;background:rgba(255,255,255,.14);border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+  .row .fill{height:100%;background:linear-gradient(90deg,#ff9a5a,var(--egg));width:0;transition:width .5s}
+  .row .fill.sea{background:linear-gradient(90deg,#9fe6ad,var(--sushi))}
+  .row .n{flex:0 0 26px;text-align:right;font-family:var(--display);font-size:16px;color:var(--star)}
+  .voters{margin-top:14px}
+  .voters .vt{font-family:var(--round);font-weight:600;color:#fff;margin:4px 0}
+  .voter{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 11px;margin:6px 0;font-size:13px}
+  .voter .who{font-family:var(--round);font-weight:600;color:var(--star)}
+  .voter .picks{color:#efeaff}.voter .cmt{font-style:italic;color:#c7bde0;margin-top:3px}
+  .sgitem{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 11px;margin:8px 0;font-size:13px;color:var(--ink)}
+  .sgitem .who{font-family:var(--round);font-weight:600;color:var(--sushi-d)}
+  .sgmsg-ok{color:var(--sushi-d)!important}.sgmsg-err{color:var(--egg-d)!important}
+  .note{font-family:var(--round);font-size:12.5px;color:#cfc5e8;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<svg class="stars" aria-hidden="true"><g fill="#fff">
+  <circle cx="8%" cy="12%" r="2"/><circle cx="22%" cy="6%" r="1.4"/><circle cx="37%" cy="16%" r="1.6"/>
+  <circle cx="68%" cy="9%" r="1.4"/><circle cx="83%" cy="14%" r="2"/><circle cx="92%" cy="5%" r="1.5"/>
+  <circle cx="15%" cy="30%" r="1.4"/><circle cx="90%" cy="34%" r="1.6"/><circle cx="6%" cy="52%" r="1.6"/>
+  <circle cx="95%" cy="60%" r="1.4"/><circle cx="50%" cy="4%" r="1.4"/>
+</g></svg>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Casa Lucas · Antigua Casa Paco presenta</div>
+    <svg class="banner" viewBox="0 0 820 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eggpool el huevo contra Doctor Sush el sushi">
+      <defs><radialGradient id="glow" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#ffe89a" stop-opacity=".5"/><stop offset="100%" stop-color="#ffe89a" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="410" cy="215" rx="370" ry="155" fill="url(#glow)"/>
+      <g transform="translate(60,70) rotate(-6 160 170)">
+        <ellipse cx="160" cy="330" rx="92" ry="18" fill="#000" opacity=".2"/>
+        <g stroke="#2a2f3a" stroke-width="11" stroke-linecap="round"><line x1="44" y1="72" x2="298" y2="300"/><line x1="276" y1="72" x2="22" y2="300"/></g>
+        <g stroke="#c9ced6" stroke-width="5" stroke-linecap="round"><line x1="52" y1="80" x2="128" y2="150"/><line x1="268" y1="80" x2="192" y2="150"/></g>
+        <path d="M160,20 C95,20 55,110 55,185 C55,275 100,332 160,332 C220,332 265,275 265,185 C265,110 225,20 160,20 Z" fill="#e23b3b" stroke="#1c1420" stroke-width="9"/>
+        <path d="M160,28 L160,120" stroke="#8f1f1f" stroke-width="4" opacity=".55"/>
+        <path d="M98,150 Q160,140 222,150" fill="none" stroke="#8f1f1f" stroke-width="4" opacity=".55"/>
+        <path d="M100,152 Q120,138 152,154 Q142,190 112,190 Q90,174 100,152 Z" fill="#17120f" stroke="#1c1420" stroke-width="4"/>
+        <path d="M220,152 Q200,138 168,154 Q178,190 208,190 Q230,174 220,152 Z" fill="#17120f" stroke="#1c1420" stroke-width="4"/>
+        <path d="M110,160 Q128,154 146,166 Q130,176 112,174 Z" fill="#fff"/>
+        <path d="M210,160 Q192,154 174,166 Q190,176 208,174 Z" fill="#fff"/>
+        <rect x="80" y="250" width="160" height="26" rx="6" fill="#17120f"/>
+        <circle cx="160" cy="263" r="15" fill="#ffd23e" stroke="#1c1420" stroke-width="4"/>
+        <path d="M72,215 Q30,185 24,145" fill="none" stroke="#1c1420" stroke-width="16" stroke-linecap="round"/>
+        <circle cx="24" cy="137" r="32" fill="#e23b3b" stroke="#1c1420" stroke-width="8"/>
+        <path d="M248,215 Q298,188 316,152" fill="none" stroke="#1c1420" stroke-width="16" stroke-linecap="round"/>
+        <circle cx="324" cy="145" r="32" fill="#e23b3b" stroke="#1c1420" stroke-width="8"/>
+      </g>
+      <g transform="translate(410,190)">
+        <path d="M0,-70 L18,-24 66,-30 36,8 60,52 8,36 -16,78 -28,28 -74,30 -38,-6 -56,-52 -8,-34 Z" fill="#ffd23e" stroke="#1c1420" stroke-width="7" stroke-linejoin="round" transform="rotate(-6)"/>
+        <text x="-2" y="18" text-anchor="middle" font-family="'Luckiest Guy','Arial Black',sans-serif" font-size="52" fill="#1c1420">VS</text>
+      </g>
+      <g transform="translate(470,56) rotate(6 160 180)">
+        <ellipse cx="170" cy="342" rx="118" ry="18" fill="#000" opacity=".2"/>
+        <path d="M170,44 C58,74 40,224 62,344 L278,344 C300,224 282,74 170,44 Z" fill="#2f6b3c" stroke="#1c1420" stroke-width="9"/>
+        <path d="M170,52 C112,72 98,208 104,330 L236,330 C242,208 228,72 170,52 Z" fill="#3f8a4e" opacity=".55"/>
+        <path d="M66,124 Q170,28 274,124 Q242,80 170,78 Q98,80 66,124 Z" fill="#265a33" stroke="#1c1420" stroke-width="7"/>
+        <rect x="82" y="238" width="176" height="100" rx="46" fill="#fff" stroke="#1c1420" stroke-width="8"/>
+        <rect x="150" y="235" width="40" height="106" rx="8" fill="#1f3d2e" stroke="#1c1420" stroke-width="5"/>
+        <path d="M86,152 Q170,120 254,152 Q261,196 254,210 L86,210 Q79,196 86,152 Z" fill="#ff7a52" stroke="#1c1420" stroke-width="8"/>
+        <path d="M106,168 Q170,148 234,168" fill="none" stroke="#ffc1a3" stroke-width="8" stroke-linecap="round"/>
+        <rect x="112" y="150" width="116" height="94" rx="26" fill="#9aa3b0" stroke="#1c1420" stroke-width="8"/>
+        <path d="M120,162 Q170,152 220,162" fill="none" stroke="#d2d7de" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+        <g fill="#5b6472"><circle cx="124" cy="168" r="4"/><circle cx="216" cy="168" r="4"/><circle cx="124" cy="228" r="4"/><circle cx="216" cy="228" r="4"/></g>
+        <rect x="128" y="184" width="84" height="18" rx="9" fill="#17120f"/>
+        <rect x="134" y="188" width="30" height="10" rx="5" fill="#8fe6a0"/>
+        <rect x="176" y="188" width="30" height="10" rx="5" fill="#8fe6a0"/>
+        <rect x="150" y="216" width="40" height="8" rx="4" fill="#17120f"/>
+        <path d="M86,252 Q42,252 30,220" fill="none" stroke="#1c1420" stroke-width="16" stroke-linecap="round"/>
+        <circle cx="22" cy="212" r="30" fill="#9aa3b0" stroke="#1c1420" stroke-width="8"/>
+        <path d="M254,252 Q298,252 310,220" fill="none" stroke="#1c1420" stroke-width="16" stroke-linecap="round"/>
+        <circle cx="318" cy="212" r="30" fill="#9aa3b0" stroke="#1c1420" stroke-width="8"/>
+      </g>
+    </svg>
+    <div class="titlelock"><span class="t egg">HUEVOS</span><span class="vs">VS</span><span class="t sushi">SUSHI</span></div>
+    <div class="house">🥚 <b style="color:var(--egg)">EGGPOOL</b> &nbsp;·&nbsp; el combate de bocados &nbsp;·&nbsp; <b style="color:var(--sushi)">DOCTOR SUSH</b> 🍣</div>
+  </header>
+
+  <div class="panel alert">
+    <div class="ph">📢 Parte de guerra del Chef</div>
+    <p>Malas noticias de última hora: por <b>causas de fuerza mayor</b>, el combate de este <b>viernes</b> queda <b>APLAZADO</b>. 😤⚔️</p>
+    <p>Pero que no cunda el pánico: <b>EGGPOOL</b> y <b>DOCTOR SUSH</b> se verán las caras <b>a la vuelta de las vacaciones de Navidad</b>. Más tiempo para entrenar… y para decidir con qué recetas sale cada bando.</p>
+  </div>
+
+  <div class="panel">
+    <div class="ph">⚔️ Paso 1 · Elegid a los guerreros</div>
+    <p>En principio pensaba elegir yo las recetas, con mano de hierro. Pero como ahora tenemos tiempo de sobra, os concedo el honor de elegirlas vosotros.</p>
+    <p class="crown">Porque soy un chef generoso que confía en vuestro criterio. ¡Juá, juá, juá! 👑</p>
+    <p>Escribe tu nombre y marca <b>tus 2 recetas favoritas</b> de la carta. Con los votos de todos saldrán los finalistas que retarán al sushi.</p>
+    <p style="font-size:13.5px">🌱 El de <b>chorizo</b> y el de <b>«bacon»</b> van en versión vegetariana, para que todo el mundo pueda hincarles el diente.</p>
+  </div>
+
+  <div class="field">
+    <label for="name">Tu nombre de guerrero</label>
+    <input type="text" id="name" placeholder="Ej.: Ara, Miguel, Dani, Paula…" autocomplete="off" maxlength="40">
+  </div>
+
+  <div id="menu"></div>
+
+  <div class="field" style="margin-top:22px">
+    <label for="comment">Nota con tu voto (opcional) · ¿por qué esas 2?</label>
+    <textarea id="comment" maxlength="400" placeholder="Ej.: estas 2 son las que más me pegan para la batalla…"></textarea>
+  </div>
+
+  <div class="msg" id="msg"></div>
+
+  <div class="panel">
+    <div class="ph">💬 Buzón de sugerencias</div>
+    <p>¿Quitarías o añadirías algún ingrediente? ¿Alguna idea para el combate? Déjalo aquí — <b>no hace falta votar</b>.</p>
+    <div class="field"><label for="sg-name">Nombre (opcional)</label><input type="text" id="sg-name" autocomplete="off" maxlength="40" placeholder="Ej.: Dani"></div>
+    <div class="field"><label for="sg-text">Tu sugerencia</label><textarea id="sg-text" maxlength="500" placeholder="Ej.: al de curry le quitaría el cilantro; probad un «bacon» de coco…"></textarea></div>
+    <button class="btn" id="sg-send" style="margin-left:0">Enviar sugerencia</button>
+    <div class="msg" id="sg-msg" style="color:var(--sushi-d)"></div>
+    <div id="sg-list" style="margin-top:14px"></div>
+  </div>
+
+  <section id="results">
+    <div class="ph">🏆 Marcador en vivo</div>
+    <div id="results-body"><p class="note" id="rnote">Conectando con los votos…</p></div>
+  </section>
+
+  <p class="note">Casa Lucas · cena de combate a la vuelta de Navidad 🎉</p>
+</div>
+
+<div class="votebar"><div class="inner">
+  <div class="count"><span id="cnt">0</span>/2 <small>elegidos</small></div>
+  <button class="btn" id="send" disabled>¡VOTAR!</button>
+</div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, collection, doc, setDoc, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCFwpFmf-vbYvGgfmjVYQPSum8z3e9FYss",
+  authDomain: "casa-lucas-43daa.firebaseapp.com",
+  projectId: "casa-lucas-43daa",
+  storageBucket: "casa-lucas-43daa.firebasestorage.app",
+  messagingSenderId: "933288474135",
+  appId: "1:933288474135:web:62796d090350e8694b4e52",
+  measurementId: "G-XH6CSZMN9P"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const RECIPES = [
+  {id:"quicos",   cat:"A", name:"Quicos, lima y chili", desc:"Yema con mayonesa ligera, lima y chili; quicos machacados y cilantro por encima.", ing:["yema","mayonesa","lima","chili","quicos","cilantro"]},
+  {id:"manzana",  cat:"A", name:"Manzana verde, nueces y apio", desc:"Yema, crème fraîche, mostaza suave y manzana Granny Smith; nueces tostadas y apio.", ing:["yema","crème fraîche","mostaza","manzana verde","nueces","apio"]},
+  {id:"bacon",    cat:"A", name:"«Bacon» de setas y cebolla caramelizada", desc:"Yema, mostaza Dijon y queso crema; bacon de setas (cardo o shiitake con pimentón ahumado) y cebolla caramelizada. 🌱", ing:["yema","mostaza Dijon","queso crema","bacon de setas","cebolla caramelizada"]},
+  {id:"patatas",  cat:"A", name:"Patatas fritas, sour cream y cebollino", desc:"Yema, crème fraîche y cebolla en polvo; chips triturados por encima.", ing:["yema","crème fraîche","cebolla en polvo","patatas chips","cebollino"]},
+  {id:"gambas_ajillo", cat:"B", name:"Gambas al ajillo y pimentón", desc:"Yema, mayonesa, limón, ajo suave y pimentón; gamba salteada en aceite de ajo.", ing:["yema","mayonesa","limón","ajo","pimentón","gambas"]},
+  {id:"salmon",   cat:"B", name:"Salmón ahumado, eneldo y alcaparras", desc:"Yema, queso crema y limón; salmón ahumado, alcaparras y eneldo.", ing:["yema","queso crema","limón","salmón ahumado","alcaparras","eneldo"]},
+  {id:"california",cat:"B", name:"California roll", desc:"Aguacate, yema, wasabi y lima; cangrejo, pepino, sésamo y alga nori.", ing:["yema","aguacate","wasabi","lima","cangrejo","pepino","sésamo","alga nori"]},
+  {id:"gambas_rabano", cat:"B", name:"Gambas marinadas y rábano picante", desc:"Yema, crème fraîche, limón y horseradish; gamba marinada y eneldo.", ing:["yema","crème fraîche","limón","rábano picante","gambas","eneldo"]},
+  {id:"kimchi",   cat:"C", name:"Kimchi, sésamo y mayo japonesa", desc:"Yema con mayonesa Kewpie y kimchi picado; sésamo tostado y cebollino.", ing:["yema","mayonesa Kewpie","kimchi","sésamo","cebollino"]},
+  {id:"elote",    cat:"C", name:"Elote mexicano", desc:"Yema, mayonesa, lima y maíz tostado; queso cotija o feta, chili y cilantro.", ing:["yema","mayonesa","lima","maíz","queso cotija","chili","cilantro"]},
+  {id:"curry",    cat:"C", name:"Curry, chutney de mango y cilantro", desc:"Yema, mayonesa, curry suave y yogur; chutney de mango y cilantro fresco.", ing:["yema","mayonesa","curry","yogur","chutney de mango","cilantro"]},
+  {id:"remolacha",cat:"C", name:"Remolacha, eneldo y horseradish", desc:"Claras teñidas de rosa; yema, mostaza, crème fraîche y rábano picante.", ing:["huevo","remolacha encurtida","mostaza","crème fraîche","rábano picante","eneldo"]},
+  {id:"chorizo",  cat:"D", name:"Chorizo vegano, manchego y pimentón", desc:"Yema, queso crema y manchego rallado; migas de chorizo vegano crujiente y pimentón ahumado. 🌱", ing:["yema","queso crema","manchego","chorizo vegano","pimentón ahumado"]},
+  {id:"pera",     cat:"D", name:"Pera, queso azul y nueces", desc:"Yema con queso azul y crème fraîche; pera muy pequeña y nueces tostadas.", ing:["yema","queso azul","crème fraîche","pera","nueces"]},
+  {id:"bloody",   cat:"D", name:"Bloody Mary", desc:"Yema, mayonesa, Worcestershire, tomate concentrado y horseradish; aceituna, apio y pepinillo.", ing:["yema","mayonesa","salsa Worcestershire","tomate concentrado","rábano picante","aceituna","apio","pepinillo"]},
+  {id:"trufa",    cat:"D", name:"Trufa, parmesano y pimienta negra", desc:"Yema, queso crema, parmesano y aceite de trufa; pimienta negra recién molida.", ing:["yema","queso crema","parmesano","aceite de trufa","pimienta negra"]}
+];
+const CATS = {
+  A:{t:"Crujientes y de contraste", s:"Dulce, salado, ácido y textura", sea:false},
+  B:{t:"De mar · retadores del sushi", s:"Candidatos directos contra DOCTOR SUSH 🍣", sea:true},
+  C:{t:"Internacionales", s:"Sabores que no esperas en un huevo", sea:false},
+  D:{t:"Atrevidos · cocina de autor", s:"Combinaciones sofisticadas y gamberras", sea:false}
+};
+const NAME = Object.fromEntries(RECIPES.map(r=>[r.id,r.name]));
+const ISSEA = Object.fromEntries(RECIPES.map(r=>[r.id,r.cat==="B"]));
+const selected = new Set();
+const $ = s=>document.querySelector(s);
+
+function buildMenu(){
+  const menu=$("#menu");
+  for(const k of ["A","B","C","D"]){
+    const c=CATS[k];
+    const sec=document.createElement("div"); sec.className="cat";
+    sec.innerHTML=`<h2 class="${c.sea?'sea':''}">${c.t}</h2><p>${c.s}</p><div class="grid"></div>`;
+    const grid=sec.querySelector(".grid");
+    RECIPES.filter(r=>r.cat===k).forEach(r=>{
+      const card=document.createElement("div"); card.className="card"+(c.sea?" sea":""); card.dataset.id=r.id;
+      const ingHtml=r.ing.map(x=>`<span>${x}</span>`).join(" · ");
+      card.innerHTML=`<div class="box">✓</div><h3>${r.name}</h3><p class="desc">${r.desc}</p><div class="ing"><b>Ingredientes:</b> ${ingHtml}</div>`;
+      card.addEventListener("click", ()=>toggle(r.id, card));
+      grid.appendChild(card);
+    });
+    menu.appendChild(sec);
+  }
+}
+function toggle(id, card){
+  if(selected.has(id)){ selected.delete(id); card.classList.remove("sel"); }
+  else{ if(selected.size>=2){ flash("Solo puedes elegir 2. Quita uno antes de añadir otro.","err"); return; } selected.add(id); card.classList.add("sel"); }
+  refresh();
+}
+function refresh(){
+  $("#cnt").textContent=selected.size;
+  $("#send").disabled=selected.size!==2;
+  document.querySelectorAll(".card").forEach(c=>{ const on=selected.has(c.dataset.id); c.classList.toggle("locked", selected.size>=2 && !on); });
+}
+let msgTimer=null;
+function flash(t,cls){
+  const m=$("#msg"); m.textContent=t; m.className="msg "+(cls||"");
+  if(msgTimer) clearTimeout(msgTimer);
+  if(cls!=="ok") msgTimer=setTimeout(()=>{ if(m.textContent===t){m.textContent="";m.className="msg";} },4000);
+}
+function slug(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40) || "anon"; }
+
+let votes=[];
+onSnapshot(collection(db,"votes"), snap=>{
+  votes = snap.docs.map(d=>Object.assign({id:d.id}, d.data()));
+  renderResults();
+}, err=>{ $("#rnote").textContent="No se pudieron cargar los votos. (Revisa las reglas de Firestore)"; });
+
+$("#send").addEventListener("click", async ()=>{
+  const name=$("#name").value.trim();
+  if(!name){ flash("Escribe tu nombre antes de votar.","err"); $("#name").focus(); return; }
+  if(selected.size!==2){ flash("Elige exactamente 2.","err"); return; }
+  $("#send").disabled=true;
+  try{
+    await setDoc(doc(db,"votes",slug(name)), { name, picks:[...selected], comment:$("#comment").value.trim(), ts:Date.now() });
+    flash("¡Voto registrado, "+name+"! Puedes cambiarlo votando otra vez con el mismo nombre.","ok");
+  }catch(e){ flash("No se pudo guardar tu voto. Inténtalo de nuevo.","err"); $("#send").disabled=false; }
+});
+
+function renderResults(){
+  const body=$("#results-body");
+  if(!votes.length){ body.innerHTML='<p class="note">Aún no hay votos. ¡Sé el primer brawler! 🥚</p>'; return; }
+  const counts={}; RECIPES.forEach(r=>counts[r.id]=0);
+  votes.forEach(v=>(v.picks||[]).forEach(p=>{ if(p in counts) counts[p]++; }));
+  const max=Math.max(1,...Object.values(counts));
+  const ranked=RECIPES.slice().sort((a,b)=>counts[b.id]-counts[a.id]);
+  body.innerHTML="";
+  const head=document.createElement("p"); head.className="note"; head.style.textAlign="left"; head.style.margin="0 0 6px"; head.style.color="#efeaff";
+  head.textContent=votes.length+(votes.length===1?" guerrero ha votado":" guerreros han votado"); body.appendChild(head);
+  const tally=document.createElement("div"); tally.className="tally";
+  ranked.forEach(r=>{
+    const n=counts[r.id];
+    const row=document.createElement("div"); row.className="row";
+    const nm=document.createElement("div"); nm.className="nm"; nm.textContent=r.name;
+    const bar=document.createElement("div"); bar.className="bar";
+    const fill=document.createElement("div"); fill.className="fill"+(ISSEA[r.id]?" sea":""); fill.style.width=(n/max*100)+"%"; bar.appendChild(fill);
+    const num=document.createElement("div"); num.className="n"; num.textContent=n;
+    row.appendChild(nm); row.appendChild(bar); row.appendChild(num); tally.appendChild(row);
+  });
+  body.appendChild(tally);
+  const vh=document.createElement("div"); vh.className="voters";
+  const vt=document.createElement("div"); vt.className="vt"; vt.textContent="Quién ha votado qué"; vh.appendChild(vt);
+  votes.slice().sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(v=>{
+    const d=document.createElement("div"); d.className="voter";
+    const who=document.createElement("span"); who.className="who"; who.textContent=(v.name||"Anónimo")+": ";
+    const picks=document.createElement("span"); picks.className="picks"; picks.textContent=(v.picks||[]).map(p=>NAME[p]||p).join("  ·  ");
+    d.appendChild(who); d.appendChild(picks);
+    if(v.comment){ const c=document.createElement("div"); c.className="cmt"; c.textContent="“"+v.comment+"”"; d.appendChild(c); }
+    vh.appendChild(d);
+  });
+  body.appendChild(vh);
+}
+
+/* buzón de sugerencias */
+let sugs=[], sgTimer=null;
+onSnapshot(collection(db,"suggestions"), snap=>{
+  sugs = snap.docs.map(d=>Object.assign({id:d.id}, d.data()));
+  renderSug();
+}, err=>{});
+function sgflash(t,ok){
+  const m=$("#sg-msg"); m.textContent=t; m.className="msg "+(ok?"sgmsg-ok":"sgmsg-err");
+  if(sgTimer) clearTimeout(sgTimer);
+  sgTimer=setTimeout(()=>{ if(m.textContent===t){m.textContent="";m.className="msg";} },4000);
+}
+function renderSug(){
+  const el=$("#sg-list");
+  if(!sugs.length){ el.innerHTML='<p style="color:var(--muted);font-size:12.5px;margin:6px 0">Aún no hay sugerencias.</p>'; return; }
+  el.innerHTML="";
+  sugs.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).forEach(s=>{
+    const d=document.createElement("div"); d.className="sgitem";
+    const who=document.createElement("div"); who.className="who"; who.textContent=s.name||"Anónimo";
+    const tx=document.createElement("div"); tx.textContent=s.text||"";
+    d.appendChild(who); d.appendChild(tx); el.appendChild(d);
+  });
+}
+$("#sg-send").addEventListener("click", async ()=>{
+  const text=$("#sg-text").value.trim();
+  if(!text){ sgflash("Escribe algo antes de enviar.",false); $("#sg-text").focus(); return; }
+  $("#sg-send").disabled=true;
+  try{
+    await addDoc(collection(db,"suggestions"), { name:($("#sg-name").value.trim()||"Anónimo"), text, ts:Date.now() });
+    $("#sg-text").value=""; sgflash("¡Sugerencia enviada, gracias! 🙌",true);
+  }catch(e){ sgflash("No se pudo enviar. Inténtalo de nuevo.",false); }
+  $("#sg-send").disabled=false;
+});
+
+buildMenu();
+refresh();
+</script>
+</body>
+</html>
